@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大考倒數學習儀表板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Study Dashboard</p>
+        <h1>大考倒數學習儀表板</h1>
+        <p class="hero-copy">整合大考倒數、每日學習目標、番茄鐘與小考成績趨勢，適合直接部署到 GitHub Pages。</p>
+      </div>
+      <div class="today-card">
+        <span class="label">今天日期</span>
+        <strong id="todayDate">--</strong>
+        <span id="todayWeekday">--</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel countdown-panel">
+        <div class="panel-header">
+          <h2>大考倒數</h2>
+          <span class="tag">自訂日期</span>
+        </div>
+        <form id="examForm" class="stack-form">
+          <label>
+            考試名稱
+            <input id="examNameInput" name="examName" type="text" placeholder="例如：學測" required>
+          </label>
+          <label>
+            考試日期
+            <input id="examDateInput" name="examDate" type="date" required>
+          </label>
+          <button type="submit">儲存大考設定</button>
+        </form>
+        <div class="countdown-display">
+          <p id="examTitle">尚未設定大考</p>
+          <strong id="daysRemaining">-- 天</strong>
+          <p id="countdownDescription">請先輸入考試日期。</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>番茄鐘</h2>
+          <span class="tag">專注紀錄</span>
+        </div>
+        <form id="timerForm" class="inline-form">
+          <label>
+            專注分鐘
+            <input id="focusMinutesInput" type="number" min="1" max="180" value="25">
+          </label>
+          <label>
+            休息分鐘
+            <input id="breakMinutesInput" type="number" min="1" max="60" value="5">
+          </label>
+        </form>
+        <div class="timer-card">
+          <p id="timerMode">專注時間</p>
+          <strong id="timerDisplay">25:00</strong>
+          <p id="timerHint">完成一次專注後會自動切換到休息。</p>
+        </div>
+        <div class="button-row">
+          <button id="startTimerButton" type="button">開始</button>
+          <button id="pauseTimerButton" type="button" class="secondary">暫停</button>
+          <button id="resetTimerButton" type="button" class="ghost">重設</button>
+        </div>
+        <div class="mini-stats">
+          <div>
+            <span class="label">今日完成次數</span>
+            <strong id="sessionCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-header">
+          <h2>每日學習目標</h2>
+          <span class="tag">To-do List</span>
+        </div>
+        <form id="taskForm" class="task-form">
+          <label>
+            任務名稱
+            <input id="taskTitleInput" type="text" placeholder="例如：數學第 3 回複習" required>
+          </label>
+          <label>
+            科目
+            <input id="taskSubjectInput" type="text" placeholder="例如：數學" required>
+          </label>
+          <div class="subject-picker" data-subject-target="taskSubjectInput" aria-label="快速選擇任務科目">
+            <span class="subject-picker-label">快速選擇科目</span>
+            <div class="subject-chip-row">
+              <button type="button" class="subject-chip" data-subject-value="國文">國文</button>
+              <button type="button" class="subject-chip" data-subject-value="英文">英文</button>
+              <button type="button" class="subject-chip" data-subject-value="數學">數學</button>
+              <button type="button" class="subject-chip" data-subject-value="歷史">歷史</button>
+              <button type="button" class="subject-chip" data-subject-value="地理">地理</button>
+              <button type="button" class="subject-chip" data-subject-value="公民">公民</button>
+            </div>
+          </div>
+          <label>
+            日期
+            <input id="taskDateInput" type="date" required>
+          </label>
+          <button type="submit">新增任務</button>
+        </form>
+        <div class="task-summary">
+          <span id="taskSummaryText">今天尚未安排任務。</span>
+        </div>
+        <ul id="taskList" class="list"></ul>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-header">
+          <h2>小考與模考紀錄</h2>
+          <span class="tag">成績管理</span>
+        </div>
+        <form id="quizForm" class="quiz-form">
+          <label>
+            科目
+            <input id="quizSubjectInput" type="text" placeholder="例如：英文" required>
+          </label>
+          <div class="subject-picker" data-subject-target="quizSubjectInput" aria-label="快速選擇成績科目">
+            <span class="subject-picker-label">快速選擇科目</span>
+            <div class="subject-chip-row">
+              <button type="button" class="subject-chip" data-subject-value="國文">國文</button>
+              <button type="button" class="subject-chip" data-subject-value="英文">英文</button>
+              <button type="button" class="subject-chip" data-subject-value="數學">數學</button>
+              <button type="button" class="subject-chip" data-subject-value="歷史">歷史</button>
+              <button type="button" class="subject-chip" data-subject-value="地理">地理</button>
+              <button type="button" class="subject-chip" data-subject-value="公民">公民</button>
+            </div>
+          </div>
+          <label>
+            考試名稱
+            <input id="quizNameInput" type="text" placeholder="例如：第三次模考" required>
+          </label>
+          <label>
+            日期
+            <input id="quizDateInput" type="date" required>
+          </label>
+          <label>
+            滿分
+            <input id="quizMaxScoreInput" type="number" min="1" step="1" value="100" required>
+          </label>
+          <label>
+            分數
+            <input id="quizScoreInput" type="number" min="0" step="0.1" required>
+          </label>
+          <button type="submit">新增成績</button>
+        </form>
+        <div id="subjectStats" class="subject-stats"></div>
+        <div class="chart-card">
+          <canvas id="trendChart" width="960" height="360" aria-label="成績趨勢圖"></canvas>
+        </div>
+        <ul id="quizList" class="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
